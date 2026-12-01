@@ -17,8 +17,8 @@
 
 #include <algorithm>
 
-using cutefish::i18n::format;
-using cutefish::i18n::tr;
+using dot::i18n::format;
+using dot::i18n::tr;
 
 namespace fm {
 

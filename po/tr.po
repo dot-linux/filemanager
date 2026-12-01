@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: cutefish-filemanager\n"
-"Report-Msgid-Bugs-To: https://github.com/cutefishos\n"
+"Project-Id-Version: dot-filemanager\n"
+"Report-Msgid-Bugs-To: https://github.com/dot-linux\n"
 "POT-Creation-Date: 2026-11-22 18:34+0800\n"
 "PO-Revision-Date: 2026-11-29 12:00+0800\n"
 "Last-Translator: \n"
@@ -1125,7 +1125,7 @@ msgstr "“{name}”"
 msgid "Empty"
 msgstr "Boşalt"
 
-#: src/views/folderwindow.cpp data/cutefish-filemanager.desktop
+#: src/views/folderwindow.cpp data/dot-filemanager.desktop
 msgid "Files"
 msgstr "Dosyalar"
 
@@ -1304,10 +1304,10 @@ msgstr "Yine de Bağlan"
 msgid "Device operation failed"
 msgstr "Aygıt işlemi başarısız oldu"
 
-#: data/cutefish-filemanager.desktop
+#: data/dot-filemanager.desktop
 msgid "File Manager"
 msgstr "Dosya Yöneticisi"
 
-#: data/cutefish-filemanager.desktop
+#: data/dot-filemanager.desktop
 msgid "Browse and manage your files"
 msgstr "Dosyalarınıza göz atın ve onları yönetin"

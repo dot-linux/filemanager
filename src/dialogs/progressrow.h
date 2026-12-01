@@ -7,7 +7,7 @@
 
 #include "ui/cell_layout.h"
 
-namespace cutefish::ui {
+namespace dot::ui {
 class HeaderButton;
 class ProgressBar;
 }

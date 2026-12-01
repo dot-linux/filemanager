@@ -14,7 +14,7 @@
 #include <string>
 #include <vector>
 
-namespace cutefish::ui {
+namespace dot::ui {
 class CheckBox;
 class ConfirmDialog;
 class DialogButton;

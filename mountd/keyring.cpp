@@ -8,12 +8,12 @@
 
 #include <map>
 
-using namespace cutefish::base;
+using namespace dot::base;
 
 static const char s_service[] = "org.freedesktop.secrets";
 static const char s_servicePath[] = "/org/freedesktop/secrets";
 static const char s_serviceInterface[] = "org.freedesktop.Secret.Service";
-static const char s_schema[] = "org.cutefish.ServerPassword";
+static const char s_schema[] = "org.dot.ServerPassword";
 static constexpr std::chrono::seconds kTimeout(5);
 
 using Attributes = std::map<std::string, std::string>;

@@ -27,7 +27,7 @@
 namespace fm {
 
 using ui::rounding::centeredStart;
-using cutefish::i18n::tr;
+using dot::i18n::tr;
 
 static constexpr double kSmallSpacing = 6;
 static constexpr double kLargeSpacing = 12;

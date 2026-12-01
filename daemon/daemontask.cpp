@@ -6,15 +6,15 @@
 
 #include "base/event_loop.h"
 
-#include "cutefish/files/task.h"
+#include "dot/files/task.h"
 
 #include <algorithm>
 
-using namespace cutefish;
+using namespace dot;
 using base::dbus::Variant;
 using base::dbus::VariantMap;
 
-static constexpr char kInterface[] = "org.cutefish.FileOperations.Task1";
+static constexpr char kInterface[] = "org.dot.FileOperations.Task1";
 
 static VariantMap progressMap(const files::TaskProgress &progress)
 {

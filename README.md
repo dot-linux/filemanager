@@ -1,13 +1,13 @@
 # File Manager
 
-Cutefish File Manager, simple to use, beautiful, and retain the classic PC interactive design.
+Dot File Manager, simple to use, beautiful, and retain the classic PC interactive design.
 
 <img src="screenshots/filemanager.png" alt="File Manager" width="945">
 
 ## Dependencies
 
-File Manager is built on [cutefish-toolkit](https://github.com/cutefishos/cutefish-toolkit) and
-the files library of [cutefish-framework](https://github.com/cutefishos/cutefish-framework);
+File Manager is built on [dot-toolkit](https://github.com/dot-linux/dot-toolkit) and
+the files library of [dot-framework](https://github.com/dot-linux/dot-framework);
 install them first. The mount service needs FUSE, libssh, libsmbclient, libmtp and
 libudev, and zlib, bzip2, liblzma and LZFSE for disk images; archives need libarchive
 and libzip. GoogleTest for the tests.

@@ -15,7 +15,7 @@
 #include <optional>
 #include <vector>
 
-namespace cutefish::ui {
+namespace dot::ui {
 class ImageView;
 class Window;
 }

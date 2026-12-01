@@ -14,13 +14,13 @@
 #include "ui/keys.h"
 #include "ui/window.h"
 
-using cutefish::i18n::format;
-using cutefish::i18n::tr;
+using dot::i18n::format;
+using dot::i18n::tr;
 
 namespace fm {
 
-static constexpr const char* kService = "org.cutefish.FilePreview";
-static constexpr const char* kPath = "/org/cutefish/FilePreview";
+static constexpr const char* kService = "org.dot.FilePreview";
+static constexpr const char* kPath = "/org/dot/FilePreview";
 
 PreviewClient::PreviewClient(base::dbus::Connection* bus)
     : m_id(base::Uuid::generate().toString())

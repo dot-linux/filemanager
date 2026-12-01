@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: cutefish-filemanager\n"
-"Report-Msgid-Bugs-To: https://github.com/cutefishos\n"
+"Project-Id-Version: dot-filemanager\n"
+"Report-Msgid-Bugs-To: https://github.com/dot-linux\n"
 "POT-Creation-Date: 2026-11-22 18:34+0800\n"
 "PO-Revision-Date: 2026-11-13 15:22+0800\n"
 "Last-Translator: \n"
@@ -1111,7 +1111,7 @@ msgstr "“{name}”"
 msgid "Empty"
 msgstr "비우기"
 
-#: src/views/folderwindow.cpp data/cutefish-filemanager.desktop
+#: src/views/folderwindow.cpp data/dot-filemanager.desktop
 msgid "Files"
 msgstr "파일"
 
@@ -1290,10 +1290,10 @@ msgstr "그래도 연결"
 msgid "Device operation failed"
 msgstr "장치 작업 실패"
 
-#: data/cutefish-filemanager.desktop
+#: data/dot-filemanager.desktop
 msgid "File Manager"
 msgstr "파일 관리자"
 
-#: data/cutefish-filemanager.desktop
+#: data/dot-filemanager.desktop
 msgid "Browse and manage your files"
 msgstr "파일을 탐색하고 관리합니다"

@@ -22,7 +22,7 @@
 #include <fstream>
 #include <string>
 
-using namespace cutefish;
+using namespace dot;
 using namespace std::chrono_literals;
 
 namespace {

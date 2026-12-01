@@ -1,0 +1,3 @@
+[D-BUS Service]
+Name=org.dot.FileOperations
+Exec=@CMAKE_INSTALL_FULL_LIBEXECDIR@/dot-filemanager-daemon

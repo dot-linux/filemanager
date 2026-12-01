@@ -10,10 +10,10 @@
 #include <cstdint>
 #include <string>
 
-// FishUI values the file manager uses, in one place.
+// DotUI values the file manager uses, in one place.
 namespace fm::style {
 
-// FishUI.Units.fontMetrics.height: the theme font's line height.
+// DotUI.Units.fontMetrics.height: the theme font's line height.
 double fontHeight();
 // The same at a text size of its own, in logical pixels.
 double fontHeight(double pixelSize);

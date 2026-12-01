@@ -19,17 +19,17 @@
 #include <sys/stat.h>
 #include <thread>
 
-using namespace cutefish::base;
+using namespace dot::base;
 using dbus::Variant;
 using dbus::VariantMap;
 using fmtest::noise;
 using fmtest::splitFile;
 using fmtest::writeArchive;
 
-static constexpr char kService[] = "org.cutefish.FileOperations";
-static constexpr char kManagerPath[] = "/org/cutefish/FileOperations";
-static constexpr char kManager[] = "org.cutefish.FileOperations.Manager1";
-static constexpr char kTask[] = "org.cutefish.FileOperations.Task1";
+static constexpr char kService[] = "org.dot.FileOperations";
+static constexpr char kManagerPath[] = "/org/dot/FileOperations";
+static constexpr char kManager[] = "org.dot.FileOperations.Manager1";
+static constexpr char kTask[] = "org.dot.FileOperations.Task1";
 
 namespace {
 

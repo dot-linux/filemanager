@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: cutefish-filemanager\n"
-"Report-Msgid-Bugs-To: https://github.com/cutefishos\n"
+"Project-Id-Version: dot-filemanager\n"
+"Report-Msgid-Bugs-To: https://github.com/dot-linux\n"
 "POT-Creation-Date: 2026-11-22 18:34+0800\n"
 "PO-Revision-Date: 2026-11-13 16:33+0800\n"
 "Last-Translator: \n"
@@ -1111,7 +1111,7 @@ msgstr "“{name}”"
 msgid "Empty"
 msgstr "清空"
 
-#: src/views/folderwindow.cpp data/cutefish-filemanager.desktop
+#: src/views/folderwindow.cpp data/dot-filemanager.desktop
 msgid "Files"
 msgstr "文件"
 
@@ -1290,10 +1290,10 @@ msgstr "仍然连接"
 msgid "Device operation failed"
 msgstr "设备操作失败"
 
-#: data/cutefish-filemanager.desktop
+#: data/dot-filemanager.desktop
 msgid "File Manager"
 msgstr "文件管理器"
 
-#: data/cutefish-filemanager.desktop
+#: data/dot-filemanager.desktop
 msgid "Browse and manage your files"
 msgstr "浏览和管理你的文件"

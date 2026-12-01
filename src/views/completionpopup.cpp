@@ -27,7 +27,7 @@ static constexpr double kSpacing = 1;
 static constexpr double kPadding = 4;
 // Above and below the rows: with the highlight's 1 px it leaves the same 7 px gap to the card as at the sides.
 static constexpr double kVerticalPadding = 6;
-// FishUI.MenuItem's row: padding 8, label padding 4, a 22 px icon, the highlight 3 px in and 1 px down;
+// DotUI.MenuItem's row: padding 8, label padding 4, a 22 px icon, the highlight 3 px in and 1 px down;
 // its radius is concentric with the card's, the card radius less the 7 px between them.
 static constexpr double kRowPadding = 8 + 4;
 static constexpr double kIconSize = 22;

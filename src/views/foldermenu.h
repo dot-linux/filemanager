@@ -8,7 +8,7 @@
 #include <memory>
 #include <string>
 
-namespace cutefish::ui {
+namespace dot::ui {
 class Menu;
 }
 

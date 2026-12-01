@@ -284,7 +284,7 @@ private:
     void extractArchive(const FileItem& file);
     void startArchive(OperationTaskPtr task, const std::string& operation, const std::string& outputPath);
     void archiveFinished(bool success, bool canceled, const std::string& outputPath);
-    // Mounts the image through cutefish-mountd; its volume shows in the sidebar.
+    // Mounts the image through dot-mountd; its volume shows in the sidebar.
     void openBundle(const FileItem& file);
     void mountDiskImage(const std::string& path);
     void pasteTo(const std::string& destination, const std::string& selectIn);

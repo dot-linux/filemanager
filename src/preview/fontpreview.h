@@ -8,7 +8,7 @@
 #include <string>
 #include <vector>
 
-namespace cutefish::ui {
+namespace dot::ui {
 struct FontFace;
 }
 

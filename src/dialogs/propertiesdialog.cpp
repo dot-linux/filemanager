@@ -16,9 +16,9 @@
 #include <dirent.h>
 #include <sys/stat.h>
 
-using cutefish::i18n::tr;
-using cutefish::i18n::trn;
-using cutefish::i18n::trNoop;
+using dot::i18n::tr;
+using dot::i18n::trn;
+using dot::i18n::trNoop;
 
 namespace fm {
 

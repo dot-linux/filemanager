@@ -8,13 +8,13 @@
 #include "base/i18n.h"
 #include "base/timer.h"
 
-#include "cutefish/files/task.h"
+#include "dot/files/task.h"
 
 #include <algorithm>
 
-using namespace cutefish;
+using namespace dot;
 using base::dbus::ObjectPath;
-using cutefish::i18n::tr;
+using dot::i18n::tr;
 
 static void later(std::chrono::milliseconds delay, std::function<void()> action)
 {
@@ -31,7 +31,7 @@ static void later(std::chrono::milliseconds delay, std::function<void()> action)
 
 FileOperationsService::FileOperationsService(base::dbus::Connection *bus)
     : m_bus(bus)
-    , m_object(bus, "/org/cutefish/FileOperations", "org.cutefish.FileOperations.Manager1")
+    , m_object(bus, "/org/dot/FileOperations", "org.dot.FileOperations.Manager1")
 {
     auto *controller = files::TaskController::instance();
     m_subscriptions.push_back(controller->historyChanged.connect([this, controller] {
@@ -65,7 +65,7 @@ bool FileOperationsService::publish()
 
 std::string FileOperationsService::nextPath()
 {
-    return "/org/cutefish/FileOperations/tasks/" + std::to_string(m_nextTaskId++);
+    return "/org/dot/FileOperations/tasks/" + std::to_string(m_nextTaskId++);
 }
 
 void FileOperationsService::submit(base::dbus::MethodCall &call)
