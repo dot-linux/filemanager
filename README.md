@@ -2,8 +2,6 @@
 
 Dot File Manager, simple to use, beautiful, and retain the classic PC interactive design.
 
-<img src="screenshots/filemanager.png" alt="File Manager" width="945">
-
 ## Dependencies
 
 File Manager is built on [dot-toolkit](https://github.com/dot-linux/dot-toolkit) and
