@@ -462,6 +462,11 @@ void DesktopWindow::confirmLaunch(const std::string& path)
     m_host.confirmLaunch(path, nullptr);
 }
 
+void DesktopWindow::confirmRemoveApplication(const std::string& name, const std::string& package)
+{
+    m_host.confirmRemoveApplication(name, package, nullptr);
+}
+
 void DesktopWindow::notify(const std::string&)
 {
 }

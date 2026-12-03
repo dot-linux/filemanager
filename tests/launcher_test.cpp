@@ -10,6 +10,7 @@
 #include <climits>
 #include <csignal>
 #include <filesystem>
+#include <fstream>
 #include <string>
 
 #include <sys/socket.h>
@@ -87,5 +88,61 @@ TEST(LauncherTrust, ALinkToAnInstalledEntryIsTrusted)
     EXPECT_TRUE(fm::launcher::isTrusted(installed));
     EXPECT_TRUE(fm::launcher::isTrusted(link));
     EXPECT_FALSE(fm::launcher::isTrusted(copy));
+    std::filesystem::remove_all(folder);
+}
+
+// A link in the Applications folder to an installed entry is the application of its package,
+// as dot-update tells it; anything else is a file like any other.
+TEST(LauncherApplications, ALinkInTheApplicationsFolderIsItsPackage)
+{
+    const auto folder = std::filesystem::temp_directory_path() / ("launcher-apps-" + std::to_string(::getpid()));
+    const auto applications = folder / "Applications";
+    std::filesystem::create_directories(applications);
+    const auto fake = folder / "dot-update";
+    {
+        std::ofstream script(fake);
+        script << "#!/bin/sh\n"
+                  "[ \"$1\" = owner ] || exit 2\n"
+                  "case $2 in\n"
+                  "  */org.example.Paint.desktop) printf 'installed\\tpaint\\t1.0-1\\tstore\\n' ;;\n"
+                  "  */org.dot.Files.desktop) printf 'installed\\tdot-filemanager\\t1.0-1\\tsystem\\n' ;;\n"
+                  "esac\n";
+    }
+    std::filesystem::permissions(fake, std::filesystem::perms::owner_all);
+    ::setenv("DOT_UPDATE", fake.c_str(), 1);
+
+    const auto paint = applications / "org.example.Paint.desktop";
+    const auto files = applications / "org.dot.Files.desktop";
+    const auto unknown = applications / "org.example.Unknown.desktop";
+    const auto elsewhere = applications / "elsewhere.desktop";
+    const auto own = applications / "own.desktop";
+    std::filesystem::create_symlink("/usr/share/applications/org.example.Paint.desktop", paint);
+    std::filesystem::create_symlink("/usr/share/applications/org.dot.Files.desktop", files);
+    std::filesystem::create_symlink("/usr/share/applications/org.example.Unknown.desktop", unknown);
+    std::filesystem::create_symlink("/opt/elsewhere.desktop", elsewhere);
+    std::ofstream(own) << "[Desktop Entry]\n";
+
+    const std::string folderPath = applications.string();
+    const auto application = fm::launcher::applicationOfLink(paint.string(), folderPath);
+    ASSERT_TRUE(application.has_value());
+    EXPECT_EQ(application->package, "paint");
+    EXPECT_TRUE(application->fromStore);
+    EXPECT_FALSE(application->name.empty());
+
+    const auto system = fm::launcher::applicationOfLink(files.string(), folderPath);
+    ASSERT_TRUE(system.has_value());
+    EXPECT_FALSE(system->fromStore);
+
+    EXPECT_FALSE(fm::launcher::applicationOfLink(unknown.string(), folderPath).has_value());
+    EXPECT_FALSE(fm::launcher::applicationOfLink(elsewhere.string(), folderPath).has_value());
+    EXPECT_FALSE(fm::launcher::applicationOfLink(own.string(), folderPath).has_value());
+    // The same link anywhere else, the desktop for one, is only a link.
+    EXPECT_FALSE(fm::launcher::applicationOfLink(paint.string(), folder.string()).has_value());
+
+    EXPECT_EQ(fm::launcher::dotUpdateCommand({"store-remove", "paint"}, true),
+              (std::vector<std::string>{fake.string(), "store-remove", "paint"}));
+    ::unsetenv("DOT_UPDATE");
+    EXPECT_EQ(fm::launcher::dotUpdateCommand({"store-remove", "paint"}, true),
+              (std::vector<std::string>{"pkexec", "/usr/bin/dot-update", "store-remove", "paint"}));
     std::filesystem::remove_all(folder);
 }

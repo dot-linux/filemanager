@@ -1280,16 +1280,43 @@ bool FolderModel::openWithApplication(const std::string& desktopFile) const
 
 void FolderModel::deleteSelected()
 {
-    if (m_selection.empty() || !action("del").enabled)
+    if (m_selection.empty() || removeSelectedApplication() || !action("del").enabled)
         return;
     OperationsClient::instance().remove(selectedUrls());
 }
 
 void FolderModel::moveSelectedToTrash()
 {
-    if (m_selection.empty() || !action("trash").enabled)
+    if (m_selection.empty() || removeSelectedApplication() || !action("trash").enabled)
         return;
     OperationsClient::instance().trash(selectedUrls());
+}
+
+bool FolderModel::removeSelectedApplication()
+{
+    const auto rows = selectedRows();
+    std::optional<launcher::InstalledApplication> found;
+    int applications = 0;
+    for (int row : rows) {
+        const FileItemPtr file = item(row);
+        if (!file || !file->isLocalFile() || !file->isLink)
+            continue;
+        if (auto application = launcher::applicationOfLink(file->path)) {
+            ++applications;
+            found = std::move(application);
+        }
+    }
+    if (applications == 0)
+        return false;
+    if (!m_host)
+        return true;
+    if (rows.size() > 1)
+        m_host->notify(tr("Remove applications one at a time."));
+    else if (!found->fromStore)
+        m_host->notify(format(tr("“{name}” is part of Dot and stays."), {{"name", found->name}}));
+    else
+        m_host->confirmRemoveApplication(found->name, found->package);
+    return true;
 }
 
 void FolderModel::emptyTrash()
@@ -1375,7 +1402,7 @@ void FolderModel::openChangeWallpaperDialog()
 
 void FolderModel::openDeleteDialog()
 {
-    if (m_host && !m_selection.empty())
+    if (m_host && !m_selection.empty() && !removeSelectedApplication())
         m_host->confirmDelete(selectedUrls());
 }
 

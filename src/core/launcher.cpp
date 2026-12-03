@@ -205,6 +205,67 @@ bool isTrusted(const std::string& path)
     return false;
 }
 
+std::vector<std::string> dotUpdateCommand(const std::vector<std::string>& arguments, bool asRoot)
+{
+    std::vector<std::string> command;
+    const char* replaced = std::getenv("DOT_UPDATE");
+    if (replaced && *replaced) {
+        command.push_back(replaced);
+    } else {
+        // polkit allows /usr/bin/dot-update by its path.
+        if (asRoot)
+            command.push_back("pkexec");
+        command.push_back("/usr/bin/dot-update");
+    }
+    command.insert(command.end(), arguments.begin(), arguments.end());
+    return command;
+}
+
+std::optional<InstalledApplication> applicationOfLink(const std::string& path, const std::string& applicationsFolder)
+{
+    if (parentPath(path) != applicationsFolder)
+        return std::nullopt;
+    char buffer[PATH_MAX];
+    const ssize_t length = ::readlink(path.c_str(), buffer, sizeof(buffer) - 1);
+    if (length <= 0)
+        return std::nullopt;
+    const std::string target(buffer, size_t(length));
+    static constexpr std::string_view kEntries = "/usr/share/applications/";
+    if (!target.starts_with(kEntries) || !target.ends_with(".desktop"))
+        return std::nullopt;
+
+    const std::vector<std::string> command = dotUpdateCommand({"owner", target}, false);
+    base::Process process;
+    if (!process.start(command.front(), {command.begin() + 1, command.end()})
+        || !process.waitForFinished(std::chrono::seconds(5)))
+        return std::nullopt;
+    // installed NAME VERSION ORIGIN
+    const std::string& output = process.standardOutput();
+    std::vector<std::string> fields;
+    size_t start = 0;
+    const size_t end = output.find('\n');
+    const std::string line = output.substr(0, end);
+    while (start <= line.size()) {
+        const size_t tab = line.find('\t', start);
+        fields.push_back(line.substr(start, tab == std::string::npos ? std::string::npos : tab - start));
+        if (tab == std::string::npos)
+            break;
+        start = tab + 1;
+    }
+    if (fields.size() < 4 || fields[0] != "installed")
+        return std::nullopt;
+
+    InstalledApplication application{fields[1], fields[1], fields[3] == "store"};
+    if (const auto contents = base::file::read(target)) {
+        std::string id = target.substr(kEntries.size());
+        id.resize(id.size() - 8);
+        if (const auto entry = base::DesktopEntry::parse(id, target, *contents);
+            entry && !entry->name.empty())
+            application.name = entry->name;
+    }
+    return application;
+}
+
 bool trustAndLaunch(const std::string& path)
 {
     struct stat st;

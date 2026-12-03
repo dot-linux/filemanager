@@ -3,12 +3,14 @@
 
 #include "app/dialogs.h"
 #include "core/launcher.h"
+#include "core/notifications.h"
 #include "core/standardfolders.h"
 #include "dialogs/iotaskdialog.h"
 #include "dialogs/openwithdialog.h"
 #include "dialogs/propertiesdialog.h"
 
 #include "base/event_loop.h"
+#include "base/process.h"
 #include "base/i18n.h"
 #include "base/url.h"
 #include "base/mime_database.h"
@@ -101,6 +103,54 @@ void Dialogs::confirmLaunch(const std::string& path, ui::Window* parent)
                 question.setConfirmText(tr("Run"));
             },
             false, [absolute] { launcher::trustAndLaunch(absolute); });
+}
+
+void Dialogs::confirmRemoveApplication(const std::string& name, const std::string& package, ui::Window* parent)
+{
+    if (package.empty())
+        return;
+    confirm(
+            parent,
+            [name](ui::ConfirmDialog& question) {
+                question.setTitle(tr("Remove Application"));
+                question.setText(format(tr("Remove “{name}” from this computer? Your documents and its settings "
+                                           "stay in your home folder."),
+                                        {{"name", name}}));
+                question.setConfirmText(tr("Remove"));
+            },
+            true, [this, name, package] { removeApplication(name, package); });
+}
+
+void Dialogs::removeApplication(const std::string& name, const std::string& package)
+{
+    const std::vector<std::string> command = launcher::dotUpdateCommand({"store-remove", package}, true);
+    auto process = std::make_unique<base::Process>();
+    base::Process* raw = process.get();
+    raw->onFinished = [this, raw, name](int exitCode, bool crashed) {
+        // pkexec ends with 126 when the password was not given and 127 when it is not
+        // allowed: the user knows already.
+        if (crashed || (exitCode != 0 && exitCode != 126 && exitCode != 127)) {
+            std::string reason;
+            const std::string& output = raw->standardOutput();
+            if (const size_t at = output.find("error\t"); at != std::string::npos)
+                reason = output.substr(at + 6, output.find('\n', at) - at - 6);
+            std::string message = exitCode == 3
+                    ? format(tr("“{name}” cannot be removed before the system is updated."), {{"name", name}})
+                    : format(tr("“{name}” could not be removed."), {{"name", name}});
+            if (!reason.empty())
+                message += " " + reason;
+            notifications::show("dot-filemanager", "dialog-error", message, 8000);
+        }
+        // Not inside the process's own callback.
+        base::EventLoop::current()->post([this, raw] {
+            std::erase_if(m_removals, [raw](const auto& process) { return process.get() == raw; });
+        });
+    };
+    if (raw->start(command.front(), {command.begin() + 1, command.end()}))
+        m_removals.push_back(std::move(process));
+    else
+        notifications::show("dot-filemanager", "dialog-error", format(tr("“{name}” could not be removed."), {{"name", name}}),
+                            8000);
 }
 
 void Dialogs::properties(const FileItemList& items, ui::Window* parent)

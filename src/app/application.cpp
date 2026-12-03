@@ -235,9 +235,18 @@ void Application::moveToTrash(const std::vector<std::string>& paths)
     if (paths.empty())
         return;
     std::vector<std::string> urls;
-    for (const std::string& path : paths)
+    for (const std::string& path : paths) {
+        // An application of the Applications folder (dropped on the Dock's Trash) is removed
+        // from the computer, one at a time, and never just its link.
+        if (const auto application = launcher::applicationOfLink(path)) {
+            if (paths.size() == 1 && application->fromStore)
+                m_dialogs->confirmRemoveApplication(application->name, application->package, nullptr);
+            continue;
+        }
         urls.push_back(base::url::fromLocalFile(path));
-    OperationsClient::instance().trash(urls);
+    }
+    if (!urls.empty())
+        OperationsClient::instance().trash(urls);
 }
 
 void Application::emptyTrash()
@@ -359,6 +368,11 @@ void Application::confirmEmptyTrash(ui::Window* parent)
 void Application::confirmLaunch(const std::string& path, ui::Window* parent)
 {
     m_dialogs->confirmLaunch(path, parent);
+}
+
+void Application::confirmRemoveApplication(const std::string& name, const std::string& package, ui::Window* parent)
+{
+    m_dialogs->confirmRemoveApplication(name, package, parent);
 }
 
 void Application::windowClosed(FolderWindow* window)

@@ -13,6 +13,10 @@
 #include <string>
 #include <vector>
 
+namespace dot::base {
+class Process;
+}
+
 namespace dot::ui {
 class ConfirmDialog;
 class Window;
@@ -35,6 +39,9 @@ public:
     void confirmDelete(const std::vector<std::string>& urls, ui::Window* parent);
     void confirmEmptyTrash(ui::Window* parent);
     void confirmLaunch(const std::string& path, ui::Window* parent);
+    // Removes a store application after the user agreed and authorized it; a failure is
+    // a notification.
+    void confirmRemoveApplication(const std::string& name, const std::string& package, ui::Window* parent);
     void properties(const FileItemList& items, ui::Window* parent);
     void openWith(const std::string& url, ui::Window* parent);
 
@@ -61,9 +68,12 @@ private:
     ui::ConfirmDialog* confirm(ui::Window* parent, std::function<void(ui::ConfirmDialog&)> texts, bool destructive,
                                std::function<void()> accepted);
     void removeConfirm(ui::ConfirmDialog* dialog);
+    void removeApplication(const std::string& name, const std::string& package);
 
     std::vector<std::pair<std::unique_ptr<FramelessDialog>, ui::Window*>> m_dialogs;
     std::vector<Confirm> m_confirms;
+    // dot-update store-remove, running.
+    std::vector<std::unique_ptr<base::Process>> m_removals;
     base::Subscription m_taskAdded;
     base::Subscription m_languageChanged;
 };

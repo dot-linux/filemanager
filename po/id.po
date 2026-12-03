@@ -1297,3 +1297,21 @@ msgstr "Pengelola File"
 #: data/dot-filemanager.desktop
 msgid "Browse and manage your files"
 msgstr "Jelajahi dan kelola file Anda"
+
+msgid "Remove applications one at a time."
+msgstr "Hapus aplikasi satu per satu."
+
+msgid "“{name}” is part of Dot and stays."
+msgstr "“{name}” adalah bagian dari Dot dan tidak bisa dihapus."
+
+msgid "Remove Application"
+msgstr "Hapus Aplikasi"
+
+msgid "Remove “{name}” from this computer? Your documents and its settings stay in your home folder."
+msgstr "Hapus “{name}” dari komputer ini? Dokumen Anda dan pengaturannya tetap ada di folder rumah Anda."
+
+msgid "“{name}” cannot be removed before the system is updated."
+msgstr "“{name}” baru bisa dihapus setelah sistem diperbarui."
+
+msgid "“{name}” could not be removed."
+msgstr "“{name}” tidak bisa dihapus."

@@ -37,6 +37,9 @@ public:
     virtual void confirmDelete(const std::vector<std::string>& urls) = 0;
     virtual void confirmEmptyTrash() = 0;
     virtual void confirmLaunch(const std::string& path) = 0;
+    // An application of the Applications folder deleted: whether to remove it from the
+    // computer, through the store's dot-update.
+    virtual void confirmRemoveApplication(const std::string& /*name*/, const std::string& /*package*/) {}
     // A message in the window, for a few seconds.
     virtual void notify(const std::string& message) = 0;
     // The volume of a disk image just opened, in the window the image arranges.
@@ -188,6 +191,9 @@ public:
     void showOpenWithDialog();
     void deleteSelected();
     void moveSelectedToTrash();
+    // An application selected in the Applications folder goes from the computer, not to
+    // the Trash: true when the selection was one (or held one) and was dealt with.
+    bool removeSelectedApplication();
     void emptyTrash();
     void keyDeletePress();
     void restoreFromTrash();

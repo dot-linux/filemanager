@@ -1346,6 +1346,11 @@ void FolderWindow::confirmLaunch(const std::string& path)
     m_host->confirmLaunch(path, m_window.get());
 }
 
+void FolderWindow::confirmRemoveApplication(const std::string& name, const std::string& package)
+{
+    m_host->confirmRemoveApplication(name, package, m_window.get());
+}
+
 void FolderWindow::notify(const std::string& message)
 {
     m_toast->show(message, std::chrono::milliseconds(3000));
