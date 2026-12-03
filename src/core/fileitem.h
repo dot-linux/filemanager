@@ -46,6 +46,9 @@ struct FileItem
     bool isBundle = false;
     bool isFile = false;
     bool isLink = false;
+    // A link in the Applications folder to an installed application's entry, as the
+    // store makes them: it shows as the application, without a link's emblem.
+    bool isInstalledApplication = false;
     bool isHidden = false;
     bool isWritable = false;
 

@@ -10,6 +10,11 @@
 
 #include "dot/files/file_system_url.h"
 
+#include <climits>
+#include <string_view>
+
+#include <unistd.h>
+
 
 namespace fm {
 
@@ -56,6 +61,12 @@ FileItem DirectoryLister::snapshot(const files::FileItem& item)
     result.isDir = item.isDir() && !result.isBundle;
     result.isFile = item.isFile();
     result.isLink = item.isLink();
+    if (result.isLink && result.isDesktopFile() && parentPath(result.path) == "/Applications") {
+        char target[PATH_MAX];
+        const ssize_t length = ::readlink(result.path.c_str(), target, sizeof(target) - 1);
+        result.isInstalledApplication
+                = length > 0 && std::string_view(target, size_t(length)).starts_with("/usr/share/applications/");
+    }
     result.isHidden = item.isHidden();
     result.isWritable = item.isWritable();
     return result;
