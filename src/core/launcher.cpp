@@ -188,10 +188,12 @@ bool isTrusted(const std::string& path)
     if (!isDesktopFile(path))
         return false;
 
+    // The launcher itself, its links followed: a link in /Applications to an installed
+    // application's entry (as the store makes them) runs like that entry.
     char resolved[PATH_MAX];
-    if (!::realpath(parentPath(path).c_str(), resolved))
+    if (!::realpath(path.c_str(), resolved))
         return false;
-    const std::string directory = resolved;
+    const std::string directory = parentPath(resolved);
     for (const std::string& location : base::ApplicationRegistry::desktopPaths()) {
         char canonical[PATH_MAX];
         if (!::realpath(location.c_str(), canonical))

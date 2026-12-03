@@ -63,3 +63,29 @@ TEST(LauncherTest, HandedDescriptorStaysOutOfChildren)
     ::close(pair[0]);
     ::close(pair[1]);
 }
+
+// A link to an installed application's entry, as the store puts in /Applications, runs
+// like that entry; a copy of it elsewhere does not.
+TEST(LauncherTrust, ALinkToAnInstalledEntryIsTrusted)
+{
+    std::string installed;
+    std::error_code ec;
+    for (const auto& entry : std::filesystem::directory_iterator("/usr/share/applications", ec)) {
+        if (entry.path().extension() == ".desktop") {
+            installed = entry.path();
+            break;
+        }
+    }
+    if (installed.empty())
+        GTEST_SKIP() << "no installed application entry";
+    const auto folder = std::filesystem::temp_directory_path() / ("launcher-trust-" + std::to_string(::getpid()));
+    std::filesystem::create_directories(folder);
+    const auto link = folder / "linked.desktop";
+    const auto copy = folder / "copied.desktop";
+    std::filesystem::create_symlink(installed, link);
+    std::filesystem::copy_file(installed, copy);
+    EXPECT_TRUE(fm::launcher::isTrusted(installed));
+    EXPECT_TRUE(fm::launcher::isTrusted(link));
+    EXPECT_FALSE(fm::launcher::isTrusted(copy));
+    std::filesystem::remove_all(folder);
+}
